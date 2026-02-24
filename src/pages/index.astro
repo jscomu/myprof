@@ -1,0 +1,170 @@
+---
+// 1. 최소한의 정보 설정 (텍스트를 최소화하고 애니메이션에 집중합니다)
+const profile = {
+  message: "데이터와 삶을 연결해 더 나은 미래를 열어갑니다.",
+  email: "your.email@example.com" // 본인 이메일로 변경해 주세요
+};
+---
+
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Knowledge & AI</title>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
+    
+    <style is:global>
+      /* --- 전체 배경: 깊은 우주/사이버 스페이스 느낌 --- */
+      body { 
+        font-family: 'Pretendard', sans-serif; 
+        background-color: #030014; /* 아주 깊은 블랙/네이비 */
+        color: #ffffff;
+        display: flex; 
+        justify-content: center; 
+        align-items: center; 
+        min-height: 100vh; 
+        margin: 0; 
+        overflow: hidden; /* 스크롤바 방지 */
+      }
+
+      /* --- 중앙 컨테이너 --- */
+      .container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 10;
+        width: 100%;
+      }
+
+      /* =========================================
+         🌟 AI 코어 및 데이터 궤도 애니메이션 영역
+         ========================================= */
+      .ai-universe {
+        position: relative;
+        width: 300px;
+        height: 300px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 4rem;
+        /* 3D 회전(rotateX)을 빼고 부드러운 상하 이동으로 안정성 확보 */
+        animation: floatUniverse 6s ease-in-out infinite alternate;
+      }
+
+      /* 중앙 코어 */
+      .core {
+        position: relative;
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #a855f7, #3b82f6);
+        border-radius: 50%;
+        box-shadow: 0 0 40px rgba(168, 85, 247, 0.8), inset 0 0 20px rgba(255, 255, 255, 0.5);
+        animation: pulseCore 3s ease-in-out infinite;
+        z-index: 5;
+      }
+
+      /* 궤도 (브라우저 호환성을 위해 margin: auto 중앙 정렬 사용) */
+      .ring {
+        position: absolute;
+        top: 0; left: 0; bottom: 0; right: 0;
+        margin: auto;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .ring-1 {
+        width: 150px; height: 150px;
+        border-top: 2px solid rgba(59, 130, 246, 0.8);
+        animation: spin 6s linear infinite;
+      }
+      .ring-2 {
+        width: 220px; height: 220px;
+        border-right: 2px solid rgba(168, 85, 247, 0.8);
+        animation: spin 10s linear infinite reverse;
+      }
+      .ring-3 {
+        width: 290px; height: 290px;
+        border-bottom: 2px solid rgba(236, 72, 153, 0.8);
+        animation: spin 15s linear infinite;
+      }
+
+      /* 입자(Particle)가 궤도 선 위에 정확히 얹혀 있도록 수정 */
+      .particle {
+        position: absolute;
+        width: 10px; height: 10px;
+        border-radius: 50%;
+      }
+      .ring-1 .particle { top: -5px; left: 50%; transform: translateX(-50%); background: #60a5fa; box-shadow: 0 0 15px #60a5fa; }
+      .ring-2 .particle { top: 50%; right: -5px; transform: translateY(-50%); background: #c084fc; box-shadow: 0 0 15px #c084fc; }
+      .ring-3 .particle { bottom: -5px; left: 50%; transform: translateX(-50%); background: #f472b6; box-shadow: 0 0 15px #f472b6; }
+
+      /* --- 애니메이션 키프레임 --- */
+      @keyframes spin { 
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); } 
+      }
+      @keyframes pulseCore { 
+        0%, 100% { transform: scale(1); box-shadow: 0 0 40px rgba(168, 85, 247, 0.8); } 
+        50% { transform: scale(1.1); box-shadow: 0 0 70px rgba(59, 130, 246, 0.9); } 
+      }
+      @keyframes floatUniverse {
+        0% { transform: translateY(-15px); }
+        100% { transform: translateY(15px); }
+      }
+
+      /* =========================================
+         하단 메시지 및 이메일 버튼
+         ========================================= */
+      .message {
+        font-size: 1rem;
+        color: rgba(255, 255, 255, 0.6);
+        letter-spacing: 2px;
+        margin-bottom: 2rem;
+        font-weight: 300;
+        animation: fadeIn 2s ease-in forwards;
+        animation-delay: 1s;
+        opacity: 0;
+      }
+
+      .contact-btn {
+        display: inline-block;
+        padding: 0.8rem 2.5rem;
+        border-radius: 99px;
+        background: rgba(255, 255, 255, 0.05);
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 0.95rem;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        transition: all 0.3s ease;
+        animation: fadeIn 2s ease-in forwards;
+        animation-delay: 1.5s;
+        opacity: 0;
+      }
+
+      .contact-btn:hover {
+        background: rgba(255, 255, 255, 0.15);
+        box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+        transform: translateY(-2px);
+      }
+
+      @keyframes fadeIn { to { opacity: 1; } }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      
+      <div class="ai-universe">
+        <div class="ring ring-1"><div class="particle"></div></div>
+        <div class="ring ring-2"><div class="particle"></div></div>
+        <div class="ring ring-3"><div class="particle"></div></div>
+        <div class="core"></div>
+      </div>
+
+      <div class="message">{profile.message}</div>
+
+      <a href={`mailto:${profile.email}`} class="contact-btn">Contact</a>
+
+    </div>
+  </body>
+</html>
